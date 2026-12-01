@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2026 at 05:52 PM
+-- Generation Time: Dec 01, 2026 at 04:55 AM
 -- Server version: 10.11.16-MariaDB
 -- PHP Version: 8.5.12
 
@@ -170,12 +170,12 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `username`, `email`, `password`, `role`, `phone`, `avatar`, `created_at`) VALUES
-(1, 'Admin KosFind', NULL, 'admin@kosfind.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', '6281260007890', NULL, '2026-11-19 17:17:38'),
+(1, 'Admin KosFind', NULL, 'admin@kosfind.com', '$2a$12$KNf7MhSbYwQgbYn/I3cmLOjOAp.t8vVpCJ1S0802fyVl15bOizOzS', 'admin', '6281260007890', NULL, '2026-11-19 17:17:38'),
 (2, 'Budi Pemilik Kos', NULL, 'pemilik@kosfind.usu', '$2y$12$Pf2JbU5EuRYaIvkauCSMze6HKvYJKTqxsM9OdgogidhkV5ypNUGG', 'pemilik', '6281260001111', NULL, '2026-11-19 17:17:38'),
 (3, 'Mahasiswa USU', NULL, 'user@kosfind.usu', '$2y$12$Pf2JbU5EuRYaIvkauCSMze6HKvYJKTqxsM9OdgogidhkV5ypNUGG', 'user', '6281260002222', NULL, '2026-11-19 17:17:38'),
 (4, 'Juan akmal rahadi', NULL, 'akmalrahadij@gmail.com', '$2y$12$ioL42u79SPM8TqL7czxTSOwuFfn7EEhhBfThOsrPG8Ge/EfWraer.', 'user', '0882017206586', NULL, '2026-11-19 17:23:22'),
 (5, 'Juan JOs jis', 'Juan Jos Jis', 'juan12@gmail.com', '$2y$12$622fvVAl2Je3mKoNZrcVd.M9xYqsFh9E.wLDm/aoIkrQv/bq.50V2', 'user', '0882017206586', 'uploads/avatars/avatar_5_1795251859_f607cf.jpg', '2026-11-19 17:47:02'),
-(6, 'brad pit', NULL, 'bradpit@gamil.com', '$2y$12$Lb9eCSFzNaDxmODS7PPrwerdGSzP/irZsOMODUBpHA8bcXetfOJi6', 'pemilik', '0882017206586', 'uploads/avatars/avatar_6_1795253223_59685b.jpg', '2026-11-19 18:01:25'),
+(6, 'brad pit', NULL, 'bradpit@gmail.com', '$2y$12$Lb9eCSFzNaDxmODS7PPrwerdGSzP/irZsOMODUBpHA8bcXetfOJi6', 'pemilik', '0882017206586', 'uploads/avatars/avatar_6_1795253223_59685b.jpg', '2026-11-19 18:01:25'),
 (8, 'aura', NULL, 'aura@gmail.com', '$2y$12$ZgYvfLBeHbAdiMQoqiaK7.AN3ZbdvgQx.jMUYT2Y8A7SHZVfxZtRG', 'user', '1221333312121', NULL, '2026-11-20 02:13:59'),
 (9, 'AURA', NULL, 'aurasyiva@gmail.com', '$2y$12$/6GbZ2M/RnDpOQ6L71Zoq.7JGv3kJgm0Z9A6g3f5vLrSDGxUQU5ze', 'pemilik', '22111222', NULL, '2026-11-20 02:24:08'),
 (10, 'AURA', NULL, 'aura12@gmail.com', '$2y$12$uaLwtDTwMDnEy2uQ6T6Cl.8rpDSvdyXaUWWyMWSB7ELbCzxd6XvJu', 'pemilik', '33333', NULL, '2026-11-20 02:25:32'),

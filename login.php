@@ -1,7 +1,9 @@
 <?php
+// 1. Panggil koneksi database & sistem session
 require_once 'config/db.php';
 require_once 'config/auth.php';
 
+// 2. Jika sudah login, langsung lempar sesuai role (admin atau user biasa)
 if (isLoggedIn()) {
     if ($_SESSION['user']['role'] === 'admin') {
         header("Location: admin/index.php");
@@ -12,22 +14,28 @@ if (isLoggedIn()) {
 }
 
 $error = '';
+// Cek apakah URL membawa tanda ?registered=1 (pindahan dari halaman register)
 $registered = isset($_GET['registered']);
 
+// 3. Proses data hanya saat tombol submit ditekan (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
+    // 4. Validasi input tidak boleh kosong
     if ($email === '' || $password === '') {
         $error = "Email dan password wajib diisi.";
     } else {
+        // 5. Cari data user di database berdasarkan email (Prepared Statement)
         $stmt = mysqli_prepare($conn, "SELECT id, name, email, password, role, phone FROM users WHERE email = ? LIMIT 1");
         mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
         $res = mysqli_stmt_get_result($stmt);
         $user = mysqli_fetch_assoc($res);
 
+        // 6. Cocokkan password ketikan user dengan hash di database
         if ($user && password_verify($password, $user['password'])) {
+            // 7. Simpan data penting user ke dalam Session
             $_SESSION['user'] = [
                 'id' => (int)$user['id'],
                 'name' => $user['name'],
@@ -36,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'phone' => $user['phone']
             ];
 
+            // 8. Arahkan ke halaman tujuan sesuai role
             if ($user['role'] === 'admin') {
                 header("Location: admin/index.php");
             } else {
@@ -74,18 +83,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1 class="text-xl font-extrabold text-slate-900">Masuk ke Akun</h1>
         <p class="text-xs text-slate-500 mt-1 mb-6">Login sebagai Admin, Pemilik Kos, atau Pencari Kos.</p>
 
+        <!-- Kotak hijau muncul hanya jika baru selesai mendaftar (?registered=1) -->
         <?php if ($registered): ?>
             <div class="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-4 py-3 rounded-xl">
                 Registrasi berhasil! Silakan masuk dengan akun kamu.
             </div>
         <?php endif; ?>
 
+        <!-- Kotak merah muncul hanya jika variabel $error terisi -->
         <?php if ($error !== ''): ?>
             <div class="mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-4 py-3 rounded-xl">
                 <?= htmlspecialchars($error) ?>
             </div>
         <?php endif; ?>
 
+        <!-- Form login (atribut name harus cocok dengan $_POST di atas) -->
         <form method="POST" class="space-y-4 text-xs">
             <div>
                 <label class="font-bold text-slate-700 block mb-1">Email</label>

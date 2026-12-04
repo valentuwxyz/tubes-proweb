@@ -1,23 +1,28 @@
 <?php
+// 1. Panggil koneksi database & sistem session
 require_once 'config/db.php';
 require_once 'config/auth.php';
 
 $error = '';
 
+// 2. Proses data hanya saat tombol submit ditekan (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $phone = preg_replace('/[^0-9]/', '', $_POST['phone'] ?? '');
-    $role = $_POST['role'] ?? 'user';
+    $name     = trim($_POST['name'] ?? '');
+    $email    = trim($_POST['email'] ?? '');
+    $phone    = preg_replace('/[^0-9]/', '', $_POST['phone'] ?? '');
+    $role     = $_POST['role'] ?? 'user';
     $password = $_POST['password'] ?? '';
 
+    // 3. Keamanan: Batasi role hanya boleh 'user' atau 'pemilik'
     if (!in_array($role, ['user', 'pemilik'], true)) {
         $role = 'user';
     }
 
+    // 4. Validasi kelengkapan input & minimal 5 karakter password
     if ($name === '' || $email === '' || strlen($password) < 5) {
         $error = "Nama, email wajib diisi, dan password minimal 5 karakter.";
     } else {
+        // 5. Cek ke database apakah email sudah pernah dipakai
         $check = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ? LIMIT 1");
         mysqli_stmt_bind_param($check, "s", $email);
         mysqli_stmt_execute($check);
@@ -26,10 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($exists) {
             $error = "Email sudah terdaftar. Silakan gunakan email lain atau login.";
         } else {
+            // 6. Enkripsi password & simpan akun baru ke database
             $hashed = password_hash($password, PASSWORD_DEFAULT);
             $stmt = mysqli_prepare($conn, "INSERT INTO users (name, email, password, role, phone) VALUES (?, ?, ?, ?, ?)");
             mysqli_stmt_bind_param($stmt, "sssss", $name, $email, $hashed, $role, $phone);
 
+            // 7. Jika sukses simpan, lempar ke halaman login
             if (mysqli_stmt_execute($stmt)) {
                 header("Location: login.php?registered=1");
                 exit;
@@ -64,12 +71,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1 class="text-xl font-extrabold text-slate-900">Buat Akun Baru</h1>
         <p class="text-xs text-slate-500 mt-1 mb-6">Pilih peran sebagai Pencari Kos (Mahasiswa) atau Pemilik Kos.</p>
 
+        <!-- Tampilkan kotak pesan error hanya jika variabel $error terisi -->
         <?php if ($error !== ''): ?>
             <div class="mb-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-4 py-3 rounded-xl">
                 <?= htmlspecialchars($error) ?>
             </div>
         <?php endif; ?>
 
+        <!-- Form pendaftaran (atribut name harus cocok dengan $_POST di atas) -->
         <form method="POST" class="space-y-4 text-xs">
             <div>
                 <label class="font-bold text-slate-700 block mb-1">Daftar Sebagai *</label>
